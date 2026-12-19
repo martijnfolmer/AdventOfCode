@@ -1,10 +1,18 @@
+use std::time::Instant;
+
+pub mod day1_1;
+
 /// Import functions from other directory
-use helpers::strings::random_string;
+// use helpers::strings::random_string;
 
 
 fn main() {
-    println!("Hello, world!");
+    let start = Instant::now();
 
-    println!("{:?}", random_string(10));
+    // Running the puzzles
+    day1_1::run();
+
+    let duration_puzzle = start.elapsed();
+    println!("\nTotal execution time Advent Of Code 2026: {:?}", duration_puzzle);
 
 }

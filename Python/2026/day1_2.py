@@ -28,17 +28,20 @@ def solve_puzzle(_input_list: list):
 def run():
 
     day = "Day1"
+    part = "2"
     solution_sample1 = 193050
     solution_input = 102181716
 
     parentPath = Path(__file__).resolve().parents[2]
+
+    print(f"\nRunning {day}, part {part}")
 
     # The example sample
     start_time = time.time()
     samplePath = parentPath / "Puzzles" / "2026" / day / "Sample1.txt"
     sample_list = read_lines(samplePath)
     sample_solution = solve_puzzle(sample_list)
-    print(f"\nOutput : {sample_solution}, Solution = {solution_sample1}, Valid = {sample_solution == solution_sample1}, "
+    print(f"Output : {sample_solution}, Solution = {solution_sample1}, Valid = {sample_solution == solution_sample1}, "
           f"it took {round((time.time() - start_time)*1000)} ms")
 
     # The actual puzzle
