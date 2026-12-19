@@ -2,6 +2,8 @@ use std::path::{Path, PathBuf};
 use std::env;
 use std::time::Instant;
 
+use std::collections::HashMap;
+
 use helpers::read_and_write::read_txt_file_to_vec;
 
 
@@ -10,8 +12,8 @@ pub fn run(){
 
     let current_day: &str = "Day1";
     let part: &str = "1";
-    let solution_sample : i64 = 0;
-    let solution_input : i64 = 0;
+    let solution_sample : i64 = 186276;
+    let solution_input : i64 = 39288496;
 
     let current_dir: PathBuf = env::current_dir().expect("Failed to get current directory");
     let base_dir: &Path = current_dir
@@ -55,9 +57,25 @@ pub fn run(){
 
 fn solve_puzzle(data : &Vec<String>) -> i64{
 
-    // for line in data{
-    //     println!("{}", line);
-    // }
+    let mut counter : HashMap<&str, usize> = HashMap::new();
+    for line in data{
+        *counter.entry(line).or_insert(0) += 1; // Add 0 if it is not already there. * dereferences it
+    }
 
-    0
+    // Sort the counter
+    let mut sorted: Vec<(&&str, &usize)> = counter.iter().collect();
+
+    // Sort ascending by value. The .then_with is for tie breaking by value if iteration is the largest
+    // we compare a.1 to b.1 (which just sorts the values)
+    sorted.sort_by(|a, b| a.1.cmp(b.1).then_with(|| a.0.cmp(b.0)));
+
+    // Get the largest 3 values
+    let largest_3 : Vec<_> = sorted.iter().rev().take(3).collect(); // Reverse the list and take the first 3
+
+    let mut tot_val : i64 = 1;
+    for val in largest_3{
+        tot_val *= val.0.parse::<i64>().unwrap();  // Parse to i64 and multiply with current total
+    }
+
+    tot_val
 }
