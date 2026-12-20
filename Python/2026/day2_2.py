@@ -7,11 +7,13 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 # noinspection PyUnresolvedReferences
 from Helpers.AdventOfCode.standard import read_lines
 
+
 def create_a_counter(_program):
     counter_dict = {}
     for number in _program:
         counter_dict[number] = counter_dict.get(number, 0) + 1
     return counter_dict
+
 
 def solve_puzzle(_input_list: list):
     program = _input_list[0]  # the input of sample
@@ -31,12 +33,12 @@ def solve_puzzle(_input_list: list):
 
     current_location = 'r'  # we always start in 'r', not necessarily the start of the program
 
-    while len(counter_dict)>0:
+    while len(counter_dict) > 0:
 
         # current distance travelled, any of the same type will advance distance travelled with 6
         dist_travelled += 6 * counter_dict[current_location]
         counter_dict.pop(current_location)
-        if len(counter_dict)==0:
+        if len(counter_dict) == 0:
             break
 
         # Find the next thing we need to go to (farthest away)
@@ -51,7 +53,7 @@ def solve_puzzle(_input_list: list):
                 if next_position - current_position > max_dist:
                     max_dist = next_position - current_position
                     max_next_location = instruction
-            if next_position < current_position:
+            elif next_position < current_position:
                 if 6 - current_position + next_position > max_dist:
                     max_dist = 6 - current_position + next_position
                     max_next_location = instruction
@@ -59,7 +61,7 @@ def solve_puzzle(_input_list: list):
         # make the next location we go to
         dist_travelled += max_dist
         current_location = max_next_location
-        counter_dict[current_location] -= 1 # we have already travelled there, so we remove it
+        counter_dict[current_location] -= 1  # we have already travelled there, so we remove it
     return dist_travelled
 
 
