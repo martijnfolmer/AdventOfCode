@@ -11,6 +11,7 @@ import day4_2
 import day5_1
 import day5_2
 
+
 def run_all():
 
     day1_1.run()
@@ -24,6 +25,10 @@ def run_all():
 
     day4_1.run()
     day4_2.run()
+
+    day5_1.run()
+    day5_2.run()
+
 
 if __name__ == "__main__":
 

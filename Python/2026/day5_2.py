@@ -17,10 +17,10 @@ def solve_puzzle(_input_list: list):
 
 def run():
 
-    day = "Day1"
-    part = "1"
-    solution_sample1 = 186276
-    solution_input = 39288496
+    day = "Day5"
+    part = "2"
+    solution_sample1 = 35332647
+    solution_input = 42224328
 
     parent_path = Path(__file__).resolve().parents[2]
 
