@@ -10,6 +10,8 @@ of things we do often (or algorithms which are computationally best)
 
 import math
 import re
+
+from collections import deque
 from typing import Any, Collection, Optional, Sequence, Tuple, Union
 
 Number = Union[int, float]
@@ -517,6 +519,83 @@ def math_manhattan_distance_between_two_rectangles(
     )
     return dx + dy
 
+
+
+# ==============================================================================
+# SECTION: pathfinding
+# ==============================================================================
+
+def BFS_node_graph(_node_graph : dict, _start, _end) -> list:
+    """
+        Give a dictionary with all connected nodes.
+        The dictionary shoulde be "node name" : list of all connected nodes
+        e.g. : {'7': ['8', '5'], '8': ['7', '6', '3'], '6': ['9', '8', '1', '5'], '9': ['6', '2', '4'],
+        '1': ['4', '6', '3'], '4': ['1', '9'], '5': ['7', '6', '2'], '2': ['5', '9'], '3': ['1', '8']}
+
+        This will not take cost from cell to cell in to account
+
+        _start is the node where we start, and _end is where we end up, we do a breadth first search
+
+        So the path return witll have fewest edges, or is empty if no path exists.
+
+    """
+
+    if _start not in _node_graph.keys() or _end not in _node_graph.keys():
+        return []
+    if _start == _end:
+        return [_start]
+
+    # Queue stores (current_node, path_taken_so_far)
+    queue = deque([(_start, [_start])])
+    visited = {_start}
+
+    while queue:
+        current_node, path = queue.popleft()
+
+        for neighbor in _node_graph.get(current_node, []):
+            if neighbor == _end:
+                return path + [neighbor]
+
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append((neighbor, path + [neighbor]))
+
+    return []
+
+
+def edge_distance_node_graph(_node_graph: dict, _start) -> dict:
+    """
+    Find the distance from the start to any other node inside of the node graph
+
+    Returns a dictionary with key : distance to get there (number of edges)
+
+    The dictionary shoulde be "node name" : list of all connected nodes
+        e.g. : {'7': ['8', '5'], '8': ['7', '6', '3'], '6': ['9', '8', '1', '5'], '9': ['6', '2', '4'],
+        '1': ['4', '6', '3'], '4': ['1', '9'], '5': ['7', '6', '2'], '2': ['5', '9'], '3': ['1', '8']}
+
+    """
+
+    if _start not in _node_graph:
+        return {}
+
+    distances = {_start: 0}
+    queue = deque([_start])
+
+    while queue:
+        current_node = queue.popleft()
+        current_dist = distances[current_node]
+
+        for neighbor in _node_graph.get(current_node, []):
+            if neighbor not in distances:
+                distances[neighbor] = current_dist + 1
+                queue.append(neighbor)
+
+    return distances
+
+
+# todo: A* node graph
+# todo: BFS with cost
+# todo: A* with cost
 
 # ==============================================================================
 # SECTION: Grids (2D)
