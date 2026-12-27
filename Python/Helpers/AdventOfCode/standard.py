@@ -593,6 +593,43 @@ def edge_distance_node_graph(_node_graph: dict, _start) -> dict:
     return distances
 
 
+def node_graph_to_grid_coordinates(_node_graph: dict) -> dict:
+    """
+    Given a _node_graph, where key is the id of one node, and the value is a list of all its connected nodes
+
+    Provided that this is a rectangular grid, with N,E,S,W connections, we can find the corners by finding each node
+    that has 2 neighbours
+
+    Then, if we find an adjacent corner node, we can use this to create a coordinate system for each node, where
+    that first chosen corner has coordinates (0,0), the adjacent corners have coordinate (W, 0) and (0, H), and
+    the far corners has (W, H)
+
+    We return a dictionary with the node id : coordinate
+    """
+    # choose a random corner node
+    all_corners = [key for (key, value) in zip(_node_graph.keys(), _node_graph.values()) if len(value) == 2]
+
+    # first corner becomes (0,0) (arbitrary, we will be checking rotations and mirroring later)
+    first_corner = all_corners[0]
+    dist_from_corner = edge_distance_node_graph(_node_graph, first_corner)
+
+    # Adjacent corner
+    adjacent_corner = min(all_corners[1:], key=lambda c: dist_from_corner[c])
+    dist_adjacent_corner = edge_distance_node_graph(_node_graph, adjacent_corner)
+
+    # width of the grid
+    width = dist_from_corner[adjacent_corner]
+
+    # Compute (x, y) coordinates for every node
+    all_coordinates = {}
+    for node in _node_graph:
+        d0 = dist_from_corner[node]
+        d1 = dist_adjacent_corner[node]
+        x = (d0 - d1 + width) // 2
+        y = (d0 + d1 - width) // 2
+        all_coordinates[node] = [x, y]
+    return all_coordinates
+
 # todo: A* node graph
 # todo: BFS with cost
 # todo: A* with cost
