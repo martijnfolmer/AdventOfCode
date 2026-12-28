@@ -1,18 +1,18 @@
-use std::collections::{HashMap, HashSet};
-use std::path::{Path, PathBuf};
+use std::collections::{HashSet};
 use std::env;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 
+use helpers::aoc::{permutations_with_replacement_non_fixed_length, split_by_char};
 use helpers::read_and_write::read_txt_file_to_vec;
 
-
-pub fn run(){
+pub fn run() {
     let start = Instant::now();
 
     let current_day: &str = "Day5";
     let part: &str = "1";
-    let solution_sample : i64 = 0;
-    let solution_input : i64 = 0;
+    let solution_sample: i64 = 4268;
+    let solution_input: i64 = 14845;
 
     let current_dir: PathBuf = env::current_dir().expect("Failed to get current directory");
     let base_dir: &Path = current_dir
@@ -41,42 +41,45 @@ pub fn run(){
     // sample
     let _input_sample: Vec<String> = read_txt_file_to_vec(sample_path_str);
     let sol = solve_puzzle(&_input_sample);
-    println!("Solution to sample : {}, real solution {}, valid {}", sol, solution_sample, sol == solution_sample);
+    println!(
+        "Solution to sample : {}, real solution {}, valid {}",
+        sol,
+        solution_sample,
+        sol == solution_sample
+    );
 
     // input solution
     let _input_puzzle1: Vec<String> = read_txt_file_to_vec(input_path_str);
     let sol = solve_puzzle(&_input_puzzle1);
-    println!("Solution to puzzle : {}, real solution {}, valid {}", sol, solution_input, sol == solution_input);
+    println!(
+        "Solution to puzzle : {}, real solution {}, valid {}",
+        sol,
+        solution_input,
+        sol == solution_input
+    );
 
     let duration_puzzle = start.elapsed();
     println!("Total execution time of this part: {:?}", duration_puzzle);
-
 }
 
+fn solve_puzzle(data: &Vec<String>) -> i64 {
+    let all_buttons: Vec<&str> = split_by_char(&data[0], ' ');
 
-fn solve_puzzle(data : &Vec<String>) -> i64{
+    // Get all permutations of non-fixed length
+    let total_permutations: Vec<Vec<&str>> =
+        permutations_with_replacement_non_fixed_length(&all_buttons, 3);
 
-    let all_buttons : Vec<&str> = split_by_char(&data[0], ' ');
-
-    let mut total_permutations : Vec<Vec<&str>> = Vec::new();
-    for i in (1..4) {
-        let mut permutations = get_permutations(&all_buttons, i, true);
-        total_permutations.append(&mut permutations);
-    }
-
-    let mut set_numbers : HashSet<u64> = HashSet::new();
+    // for each permutation, get all numbers that come after it
+    let mut set_numbers: HashSet<u64> = HashSet::new();
     for permutation in &total_permutations {
         let result = process_operations(permutation);
         set_numbers.insert(result);
     }
 
-    set_numbers.iter().sum() as i64
-
+    // Get the total
+    let total: u64 = set_numbers.iter().sum();
+    total as i64
 }
-
-
-
-
 
 fn process_operations(operations: &[&str]) -> u64 {
     let mut current_number = String::from("0");
@@ -105,8 +108,6 @@ fn process_operations(operations: &[&str]) -> u64 {
     current_number.parse::<u64>().unwrap()
 }
 
-
-
 /// All operations
 fn append_number(current_number: &mut String, number_to_add: &str) {
     if current_number == "0" {
@@ -119,7 +120,7 @@ fn multiply_number(current_number: &mut String, number_to_multiply: i32) {
     let mut current_int = current_number.parse::<i32>().unwrap();
 
     current_int *= number_to_multiply;
-    *current_number = current_int.to_string()  // Dereference the current_number and change it
+    *current_number = current_int.to_string() // Dereference the current_number and change it
 }
 
 fn divide_number(current_number: &mut String, divisor: i32) {
@@ -133,8 +134,7 @@ fn replace_number(current_number: &mut String, replace_from: &str, replace_to: &
     *current_number = current_number.replace(replace_from, replace_to);
 }
 
-
-fn create_octal(current_number : &mut String) {
+fn create_octal(current_number: &mut String) {
     let mut current_int = current_number.parse::<u64>().unwrap();
     current_int = to_octal_num(current_int);
     *current_number = current_int.to_string()
@@ -155,11 +155,10 @@ fn to_octal_num(mut n: u64) -> u64 {
     octal
 }
 
-fn backspace(current_number : &mut String) {
-    if current_number.len() <= 1{
+fn backspace(current_number: &mut String) {
+    if current_number.len() <= 1 {
         *current_number = "0".to_string();
-    }
-    else {
+    } else {
         current_number.pop();
     }
 }
