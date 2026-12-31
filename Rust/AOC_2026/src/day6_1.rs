@@ -5,7 +5,7 @@ use std::time::Instant;
 
 use helpers::read_and_write::read_txt_file_to_vec;
 use helpers::aoc::split_by_char;
-use helpers::pathfinding::edge_distance_node_graph;
+use helpers::pathfinding::node_distance_node_graph;
 
 pub fn run(){
     let start = Instant::now();
