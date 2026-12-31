@@ -16,6 +16,8 @@ pub mod day7_1;
 pub mod day7_2;
 pub mod day8_1;
 pub mod day8_2;
+pub mod day9_1;
+pub mod day9_2;
 
 /// Import functions from other directory
 // use helpers::strings::random_string;
@@ -49,6 +51,9 @@ fn main() {
     day8_1::run();
     day8_2::run();
 
+    day9_1::run();
+    day9_2::run();
+    
     let duration_puzzle = start.elapsed();
     println!("\nTotal execution time Advent Of Code 2026: {:?}", duration_puzzle);
 
