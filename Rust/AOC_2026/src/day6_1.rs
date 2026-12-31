@@ -89,7 +89,7 @@ fn solve_puzzle(data: &Vec<String>) -> usize {
         .min()
         .expect("max_dist_to_corner is empty");
 
-    let mut keys: Vec<&str> = max_dist_to_corner
+    let keys: Vec<&str> = max_dist_to_corner
         .iter()
         .filter_map(|(&key, &val)| (val == minimum_distance).then_some(key))
         .collect();
