@@ -1,10 +1,10 @@
 use std::path::{Path, PathBuf};
-use std::collections::{HashMap};
+use std::collections::{HashMap, HashSet};
 use std::env;
 use std::time::Instant;
-
+use helpers::aoc::split_by_char;
 use helpers::read_and_write::read_txt_file_to_vec;
-
+use helpers::pathfinding::{node_distance_node_graph, node_graph_to_grid_coordinates};
 
 pub fn run(){
     let start = Instant::now();
@@ -61,4 +61,28 @@ fn solve_puzzle(data : &Vec<String>) -> &str{
     // }
 
     ""
+}
+
+
+/// Create a bidirectional node graph, so each node has an entry, with a value of a set of nodes
+/// that it can reach
+fn create_node_graph(data : &Vec<String>) -> HashMap<&str, HashSet<&str>> {
+
+    let mut all_nodes : HashMap<&str, HashSet<&str>> = HashMap::new();
+
+    for line in data{
+
+        let parts = split_by_char(line, '-');
+
+        let node1: &str = parts.get(0).unwrap();
+        let nodelist : Vec<&str> = split_by_char(parts.get(1).unwrap(), ',');
+
+        let entry = all_nodes.entry(node1).or_default();
+        entry.extend(nodelist.iter().copied());
+        for node in nodelist{
+            all_nodes.entry(node).or_default().insert(node1);
+        }
+
+    }
+    all_nodes
 }
