@@ -4,7 +4,7 @@ use std::time::Instant;
 
 use helpers::read_and_write::read_txt_file_to_vec;
 use helpers::pathfinding::{get_all_char_grid,path_distance_grid};
-
+use helpers::algorithms::hungarian_min_cost_assignment;
 
 pub fn run(){
     let start = Instant::now();
@@ -76,9 +76,8 @@ fn solve_puzzle(data : &Vec<String>) -> i64{
     for grid in all_grids {
         let robot_start_loc = get_all_char_grid(&grid, '@');
         let shelter_loc = get_all_char_grid(&grid, 'S');
-
-
-        // Build distance matrix: dist_matrix[robot_idx][shelter_idx]
+        
+        // Build distance matrix: dist_matrix[robot_idx][shelter_idx], where they can go
         let mut dist_matrix: Vec<Vec<Option<i32>>> = vec![vec![None; shelter_loc.len()]; robot_start_loc.len()];
 
         for (r_idx, &r_pos) in robot_start_loc.iter().enumerate() {
@@ -87,7 +86,8 @@ fn solve_puzzle(data : &Vec<String>) -> i64{
             }
         }
 
-        if let Some(grid_min_dist) = min_cost_assignment(&dist_matrix) {
+        // find the least cost it would take
+        if let Some(grid_min_dist) = hungarian_min_cost_assignment(&dist_matrix) {
             total_distance *= grid_min_dist as i64;
         } else {
             println!("Warning: No valid assignment found for a grid!");
