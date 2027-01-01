@@ -77,8 +77,7 @@ fn solve_puzzle(data: &Vec<String>) -> i64 {
             } else {
                 acc += parts[2].parse::<i64>().unwrap();
             }
-        }
-        else if add_or_substract == "-" {
+        } else if add_or_substract == "-" {
             if parts[2] == "acc" {
                 acc = acc - parts[4].parse::<i64>().unwrap();
             } else {
@@ -97,18 +96,15 @@ fn check_if_conditional_passes(acc: i64, parts: &Vec<&str>) -> bool {
 
     if parts[7] == ">" {
         if parts[6] == "acc" {
-            return acc > parts[8].parse::<i64>().unwrap();
+            acc > parts[8].parse::<i64>().unwrap()
         } else {
-            return parts[8].parse::<i64>().unwrap() > acc;
+            parts[8].parse::<i64>().unwrap() > acc
         }
-    }
-    else {
+    } else {
         if parts[6] == "acc" {
-            return acc < parts[8].parse::<i64>().unwrap();
+            acc < parts[8].parse::<i64>().unwrap()
         } else {
-            return parts[8].parse::<i64>().unwrap() < acc;
+            parts[8].parse::<i64>().unwrap() < acc
         }
     }
-
-    true
 }
