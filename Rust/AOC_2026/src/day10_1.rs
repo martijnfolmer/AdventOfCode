@@ -3,7 +3,8 @@ use std::env;
 use std::time::Instant;
 
 use helpers::read_and_write::read_txt_file_to_vec;
-use helpers::pathfinding::get_all_char_grid;
+use helpers::pathfinding::{get_all_char_grid,path_distance_grid};
+
 
 pub fn run(){
     let start = Instant::now();
@@ -82,7 +83,7 @@ fn solve_puzzle(data : &Vec<String>) -> i64{
 
         for (r_idx, &r_pos) in robot_start_loc.iter().enumerate() {
             for (s_idx, &s_pos) in shelter_loc.iter().enumerate() {
-                dist_matrix[r_idx][s_idx] = forward_propagation(&grid, r_pos, s_pos);
+                dist_matrix[r_idx][s_idx] = path_distance_grid(&grid, r_pos, s_pos, '#');
             }
         }
 
@@ -95,5 +96,4 @@ fn solve_puzzle(data : &Vec<String>) -> i64{
 
     total_distance
 
-    0
 }
