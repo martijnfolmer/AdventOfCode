@@ -3,7 +3,7 @@ use std::env;
 use std::time::Instant;
 
 use helpers::read_and_write::read_txt_file_to_vec;
-use helpers::aoc::
+use helpers::pathfinding::get_all_char_grid;
 
 pub fn run(){
     let start = Instant::now();
@@ -58,7 +58,7 @@ fn solve_puzzle(data : &Vec<String>) -> i64{
     let mut all_grids: Vec<Vec<Vec<char>>> = Vec::new();
     let mut cur_grid: Vec<Vec<char>> = Vec::new();
 
-    for line in input {
+    for line in data {
         if !line.is_empty() {
             cur_grid.push(line.chars().collect());
         } else if !cur_grid.is_empty() {
